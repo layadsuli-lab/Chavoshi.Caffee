@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Menu | Persian Poetry Style</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<!-- Noto Nastaliq Urdu - Perfect for Persian/Urdu poetry -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    @font-face{
+        font-family:"UniSalar";
+        src:url("UniSala.ttf");
+    }
+
+    /* ===== MAIN POETIC TEXT - FULLY CENTERED WITH NOTO NASTALIQ URDU & PUSHED DOWN ===== */
+    #poetic-text{
+        text-align:center;
+        font-family: 'Noto Nastaliq Urdu', 'UniSalar', sans-serif;
+        font-size:72px;
+        color:#f1c27d;
+        margin:0 auto;
+        padding:120px 20px 50px 20px;  /* increased top padding to push text down */
+        letter-spacing:2px;
+        position:relative;
+        direction:rtl;
+        unicode-bidi:embed;
+        line-height:1.6;
+        white-space:normal;
+        word-wrap:break-word;
+        max-width:90%;
+        width:fit-content;
+        display:block;
+        font-weight:600;
+        /* perfect centering */
+        left:0;
+        right:0;
+        top:0;
+        text-align:center;
+
+        text-shadow:
+            0 0 10px rgba(241,194,125,0.8),
+            0 0 25px rgba(241,194,125,0.6),
+            0 0 45px rgba(139,94,52,0.6);
+
+        animation:
+    fadeText 2s ease forwards,
+    floatGlow 3s ease-in-out infinite 2s;
+opacity:0;
+    }
+
+    @keyframes floatGlow{
+        0%{transform:translateY(0);}
+        50%{transform:translateY(-10px);}
+        100%{transform:translateY(0);}
+    }
+
+    /* smoke effect */
+    #poetic-text::before,
+    #poetic-text::after{
+        content:"";
+        position:absolute;
+        left:50%;
+        transform:translateX(-50%);
+        width:200px;
+        height:200px;
+        background:radial-gradient(circle, rgba(255,255,255,0.25), transparent 70%);
+        filter:blur(20px);
+        opacity:0;
+        animation:smoke 4s infinite;
+        pointer-events:none;
+    }
+
+    #poetic-text::after{
+        animation-delay:2s;
+    }
+    @keyframes fadeText{
+    0%{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    100%{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+    @keyframes smoke{
+        0%{top:60%;opacity:0;transform:translateX(-50%) scale(0.6);}
+        30%{opacity:0.5;}
+        100%{top:-20%;opacity:0;transform:translateX(-50%) scale(1.5);}
+    }
+
+    /* responsive font size for nastaliq - adjust padding for smaller screens */
+    @media(max-width:1000px){
+        #poetic-text{
+            font-size:60px;
+            padding:100px 20px 40px 20px;
+        }
+    }
+
+    @media(max-width:768px){
+        #poetic-text{
+            font-size:48px;
+            padding:80px 15px 35px 15px;
+            line-height:1.5;
+        }
+    }
+
+    @media(max-width:550px){
+        #poetic-text{
+            font-size:36px;
+            padding:70px 12px 30px 12px;
+            line-height:1.45;
+        }
+    }
+
+    @media(max-width:400px){
+        #poetic-text{
+            font-size:28px;
+            padding:60px 10px 25px 10px;
+        }
+    }
+
+    body{
+        margin:0;
+        font-family:'Poppins',sans-serif;
+        background:linear-gradient(135deg,#1b120d,#3b2618);
+        color:#fff;
+        min-height:100vh;
+    }
+
+    /* welcome page */
+   #welcome{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:
+        linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+        url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80') center/cover;
+}
+
+    #welcome h1{
+        font-size:72px;
+        margin-bottom:20px;
+        color:#f1c27d;
+        text-shadow:0 4px 20px rgba(0,0,0,.6);
+        letter-spacing:4px;
+    }
+
+    #welcome button{
+        padding:14px 35px;
+        margin:8px;
+        border:none;
+        border-radius:30px;
+        font-size:17px;
+        font-weight:700;
+        cursor:pointer;
+        background:linear-gradient(45deg,#c68b59,#8b5e34);
+        color:white;
+        box-shadow:0 8px 25px rgba(0,0,0,.35);
+        transition:.3s;
+    }
+
+    #welcome button:hover{
+        transform:translateY(-3px) scale(1.05);
+    }
+
+    /* header */
+    header{
+        display:none;
+        text-align:center;
+        padding:25px;
+        background:rgba(20,12,8,.85);
+        backdrop-filter:blur(10px);
+        position:sticky;
+        top:0;
+        z-index:100;
+        box-shadow:0 4px 20px rgba(0,0,0,.4);
+    }
+
+    header h2{
+        margin:0;
+        font-size:32px;
+        color:#f1c27d;
+    }
+
+    /* categories */
+    #cats{
+        display:none;
+        padding:15px;
+        text-align:center;
+        overflow-x:auto;
+        white-space:nowrap;
+        background:rgba(0,0,0,.15);
+    }
+
+    .cat{
+        background:rgba(255,255,255,.08);
+        color:#f5d7a1;
+        border:1px solid rgba(255,255,255,.12);
+        padding:12px 20px;
+        margin:5px;
+        border-radius:25px;
+        cursor:pointer;
+        font-weight:600;
+        transition:.3s;
+        display:inline-block;
+    }
+
+    .cat:hover{
+        background:#8b5e34;
+        transform:scale(1.05);
+    }
+
+    /* container - ensures everything is centered */
+    .container{
+        width:100%;
+        max-width:1200px;
+        margin:0 auto;
+        padding-bottom:30px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+    }
+
+    /* cards container styling */
+    .container > h2{
+        width:100%;
+        text-align:center;
+    }
+
+    /* cards */
+    .card{
+        background:rgba(255,255,255,.06);
+        backdrop-filter:blur(14px);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:22px;
+        overflow:hidden;
+        margin:20px auto;
+        box-shadow:0 10px 35px rgba(0,0,0,.35);
+        transition:.3s;
+        width:100%;
+        max-width:500px;
+    }
+
+    .card:hover{
+        transform:translateY(-8px);
+    }
+
+    .card img{
+        width:100%;
+        height:230px;
+        object-fit:cover;
+        display:block;
+        background:#2a1a0e;
+    }
+
+    .card h3{
+        font-size:24px;
+        margin:15px 0 8px;
+        padding:0 15px;
+        text-align:center;
+    }
+
+    .price{
+        font-size:22px;
+        font-weight:bold;
+        color:#f1c27d;
+        padding:0 15px 18px;
+        text-align:center;
+    }
+
+    /* mobile */
+    @media(max-width:768px){
+        #welcome h1{
+            font-size:48px;
+        }
+        .card img{
+            height:180px;
+        }
+        .card{
+            max-width:95%;
+        }
+    }
+    .fade-out{
+    opacity:0;
+    transform:translateY(20px);
+    transition:all .35s ease;
+}
+
+.fade-in{
+    opacity:1;
+    transform:translateY(0);
+    transition:all .35s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div id="welcome">
+    <h1>WELCOME</h1>
+    <button onclick="start('en')">English</button>
+    <button onclick="start('ku')">کوردی</button>
+</div>
+
+<header>
+    <h2>Chavoshi Menu</h2>
+</header>
+
+<div id="cats"></div>
+<div class="container" id="menu"></div>
+
+<script>
+
+let lang="en";
+
+/* ================= FULL MENU ================= */
+const menuData = {
+
+hot:{
+    en:"Hot Drinks",
+    ku:"خواردنەوەی گەرم",
+    items:[
+        {en:"Espresso",ku:"ئێسپریسۆ",price:"3,000",img:"espresso.jpg"},
+        {en:"Double Espresso",ku:"دەبڵ ئێسپریسۆ",price:"4,000",img:"Double Espresso.jpg"},
+        {en:"Americano",ku:"ئەمریکیانۆ",price:"4,500",img:"Americano.jpg"},
+        {en:"Cappuccino",ku:"کاپوچینۆ",price:"5,000",img:"Cappuccino.jpg"},
+        {en:"Nescafe",ku:"نیسکافێ",price:"4,000",img:"Nescafe.jpg"},
+        {en:"Hot Chocolate",ku:"چۆکلێتی گەرم",price:"4,000",img:"Hot Chocolate.jpg"},
+        {en:"Cacao",ku:"کاکاو",price:"4,000",img:"Cacao.jpg"},
+        {en:"Caramel Macchiato",ku:"کارامێل ماکیاتۆ",price:"5,000",img:"Caramel-Macchiato-10.jpg"},
+        {en:"Macchiato Single",ku:"ماکیاتۆ سینگل",price:"3,500",img:"Macchiato Single.jpg"},
+        {en:"Macchiato Double",ku:"ماکیاتۆ دابل",price:"4,500",img:"Macchiato Double.jpg"},
+        {en:"Latte Macchiato",ku:"لاتێ ماکیاتۆ",price:"4,000",img:"Latte Macchiato.jpg"},
+        {en:"Mocha",ku:"مۆکا",price:"5,000",img:"Mocha.jpg"},
+        {en:"Turkish Coffee",ku:"قاوەی تورکی",price:"3,000",img:"turkish-coffee.jpg"},
+        {en:"Arabic Coffee",ku:"قاوەی عەرەبی",price:"3,000",img:"arabic-coffee.jpg"},
+        {en:"Qazwan Coffee",ku:"قاوەی قەزوین",price:"3,500",img:"qazwan-coffee.jpg"},
+        {en:"Pistachio Coffee",ku:"قاوەی پستە",price:"3,000",img:"pistachio-coffee.jpg"},
+        {en:"Ristretto Coffee",ku:"ریستریتۆ",price:"3,000",img:"ristretto.jpg"},
+        {en:"Milk with Honey",ku:"شیر و هەنگوین",price:"2,500",img:"milk-honey.jpg"},
+        {en:"Green Tea",ku:"چای سەوز",price:"1,500",img:"green-tea.jpg"}
+    ]
+},
+
+cold:{
+    en:"Cold Drinks",
+    ku:"خواردنەوەی سارد",
+    items:[
+        {en:"Cold Chocolate",ku:"چۆکلێتی سارد",price:"5,000",img:"cold-chocolate.jpg"},
+        {en:"Greek Frappe",ku:"گریک فراپێ",price:"4,000",img:"greek-frappe.jpg"},
+        {en:"Frappe Espresso",ku:"فراپێ ئێسپریسۆ",price:"5,000",img:"frappe-espresso.jpg"},
+        {en:"Affogato",ku:"ئەفۆگاتۆ",price:"4,000",img:"affogato.jpg"},
+        {en:"Ice Tea",ku:"ئایس تی",price:"3,000",img:"ice-tea.jpg"},
+        {en:"Ice Latte",ku:"ئایس لاتێ",price:"4,000",img:"ice-latte.jpg"},
+        {en:"Cold Spanish Latte",ku:"سپانیش لاتێ",price:"5,000",img:"spanish-latte.jpg"},
+        {en:"Ice Coffee",ku:"ئایس کۆفی",price:"4,000",img:"ice-coffee.jpg"},
+        {en:"Freddo",ku:"فرێدۆ",price:"5,000",img:"freddo.jpg"},
+        {en:"Ice Americano",ku:"ئایس ئەمریکیانۆ",price:"4,000",img:"ice-americano.jpg"},
+        {en:"Cold Brew",ku:"کۆلد برو",price:"5,000",img:"cold-brew.jpg"},
+        {en:"Ice Mocha",ku:"ئایس مۆکا",price:"5,000",img:"ice-mocha.jpg"}
+    ]
+},
+
+smoothie:{
+    en:"Smoothie",
+    ku:"سموثی",
+    items:[
+        {en:"Strawberry",ku:"ستراوبێری",price:"5,000",img:"strawberry-smoothie.jpg"},
+        {en:"Mango",ku:"مانگۆ",price:"5,000",img:"mango-smoothie.jpg"},
+        {en:"Peach",ku:"پیچ",price:"5,000",img:"peach-smoothie.jpg"},
+        {en:"Kiwi",ku:"کیوی",price:"5,000",img:"kiwi-smoothie.jpg"},
+        {en:"Banana",ku:"مۆز",price:"5,000",img:"bananas-smoothie.jpg"},
+        {en:"Passion Fruit",ku:"پاشن فروت",price:"5,000",img:"passion-fruit.jpg"}
+    ]
+},
+
+fresh:{
+    en:"Fresh Juice",
+    ku:"شەربەتی فرێش",
+    items:[
+        {en:"Orange",ku:"پرتەقاڵ",price:"4,000",img:"orange-juice.jpg"},
+        {en:"Lemon",ku:"لیمۆ",price:"4,000",img:"lemon-juice.jpg"},
+        {en:"Lemon Mint",ku:"لیمۆ نەعنا",price:"4,000",img:"lemon-mint.jpg"},
+        {en:"Banana Milk",ku:"شیر و مۆز",price:"4,000",img:"banana-milk.jpeg"},
+        {en:"Melon",ku:"کاڵەک",price:"4,000",img:"melon-juice.jpg"},
+        {en:"Pomegranate",ku:"هەنار",price:"4,000",img:"pomegranate.jpg"},
+        {en:"Cocktail",ku:"کۆکتێل",price:"5,000",img:"cocktail.jpg"}
+    ]
+},
+
+cake:{
+    en:"Cake",
+    ku:"کیک",
+    items:[
+        {en:"Cake Strawberry",ku:"کێکی ستراوبێری",price:"4,000",img:"strawberry-cake.jpg"},
+        {en:"Cake Latte",ku:"کێکی لاتێ",price:"4,000",img:"latte-cake.jpg"},
+        {en:"Cake Chocolate",ku:"کێکی چۆکلێت",price:"4,000",img:"chocolate-cake.jpg"},
+        {en:"Cake Pistachio",ku:" کێکی پستە",price:"4,500",img:"pistachio-cake.jpg"},
+        {en:"Tiramisu",ku:"ترامیسۆ",price:"4,000",img:"tiramisu.jpg"},
+        {en:"Tralicha Cake",ku:"ترالیچا",price:"4,000",img:"tralicha.jpg"},
+        {en:"Cheese Cake Caramel",ku:"چیز کیکی کارامێل",price:"4,000",img:"cheesecake-caramel.jpg"},
+        {en:"Croissant",ku:"کرواسۆن",price:"2,500",img:"croissant.jpeg"},
+        {en:"Cinnamon Rolls",ku:"سینەمۆن ڕۆڵ",price:"2,500",img:"cinnamon-rolls.jpg"}
+    ]
+},
+
+beverages:{
+    en:"Beverages",
+    ku:"خواردنەوە",
+    items:[
+        {en:"Red Bull",ku:"ڕێدبول",price:"3,500",img:"redbull.jpg"},
+        {en:"Tiger",ku:"تایگەر",price:"2,000",img:"tiger.png"},
+        {en:"7up",ku:"سێڤن",price:"1,000",img:"7up.jpg"},
+        {en:"Pepsi",ku:"پێپسی",price:"1,000",img:"pepsi.jpg"},
+        {en:"Miranda",ku:"میرندا",price:"1,000",img:"miranda.jpg"},
+        {en:"Dew",ku:"دیو",price:"1,000",img:"dew.jpg"}
+    ]
+},
+
+mocktail:{
+    en:"Mocktail",
+    ku:"مۆکتێل",
+    items:[
+        {en:"Mocktail",ku:"مۆکتێل",price:"5,000",img:"mocktail.jpg"},
+        {en:"Mocktail Redbull",ku:"مۆکتێل ڕێدبول",price:"5,000",img:"mocktail-redbull.jpeg"},
+        {en:"Pina Colada",ku:"پینا کۆلادا",price:"5,000",img:"pina-colada.jpg"},
+        {en:"Mojito",ku:"مۆیتۆ",price:"5,000",img:"mojito.jpg"},
+        {en:"Blue Mint",ku:"بلو مینٹ",price:"5,000",img:"blue-mint.jpg"},
+        {en:"Mojito Strawberry",ku:"مۆیتۆی ستراوبێری",price:"6,000",img:"mojito-strawberry.jpg"}
+    ]
+},
+
+icecream:{
+    en:"Ice Cream",
+    ku:"ئایسکرێم",
+    items:[
+        {en:"Chocolate",ku:"چۆکلێت",price:"1,000",img:"chocolate-icecream.jpg"},
+        {en:"Strawberry",ku:"ستراوبێری",price:"1,000",img:"strawberry-icecream.jpg"},
+        {en:"Pistachio",ku:"پستە",price:"1,500",img:"pistachio-icecream.jpg"},
+        {en:"Caramel",ku:"کارامێل",price:"1,000",img:"caramel-icecream.jpg"},
+        {en:"Vanilla",ku:"ڤانیلا",price:"1,000",img:"vanilla-icecream.jpg"},
+        {en:"Melon",ku:"کاڵەک",price:"1,000",img:"melon-icecream.jpeg"},
+        {en:"Banana",ku:"مۆز",price:"1,000",img:"bananas-icecream.jpg"}
+    ]
+},
+
+milkshake:{
+    en:"Milk Shake",
+    ku:"میلک شەیک",
+    items:[
+        {en:"Chocolate",ku:"چۆکلێت",price:"5,000",img:"chocolate-shake.jpg"},
+        {en:"Strawberry",ku:"ستراوبێری",price:"5,000",img:"strawberry-shake.jpg"},
+        {en:"Pistachio",ku:"پستە",price:"5,500",img:"pistachio-shake.jpeg"},
+        {en:"Caramel",ku:"کارامێل",price:"5,000",img:"caramel-shake.jpg"},
+        {en:"Vanilla",ku:"ڤانیلا",price:"5,000",img:"vanilla-shake.jpg"},
+        {en:"Melon",ku:"کاڵەک",price:"5,000",img:"melon-shake.jpg"},
+        {en:"Banana",ku:"مۆز",price:"5,000",img:"banana-shake.jpg"},
+        {en:"Oreo",ku:"ئۆریۆ",price:"5,000",img:"oreo-shake.jpg"},
+        {en:"Nutella",ku:"نوتێلا",price:"5,000",img:"nutella-shake.jpg"}
+    ]
+}
+
+};
+
+/* ================= FUNCTIONS ================= */
+
+function start(l){
+    lang = l;
+
+    let welcome = document.getElementById("welcome");
+    let header = document.querySelector("header");
+    let cats = document.getElementById("cats");
+    let menu = document.getElementById("menu");
+
+    welcome.classList.add("fade-out");
+
+    setTimeout(() => {
+        welcome.style.display = "none";
+        header.style.display = "block";
+        cats.style.display = "block";
+
+        renderCats();
+
+        menu.innerHTML = `
+            <div id="poetic-text">
+                کجا بودی شبایی که غما می‌کشتنم بی تو<br>
+                نگاه کن تو چشای خیس تنهاییم منم بی تو
+            </div>
+        `;
+
+        menu.classList.add("fade-in");
+    }, 350);
+}
+
+function renderCats(){
+    let c=document.getElementById("cats");
+    c.innerHTML="";
+    for(let k in menuData){
+        c.innerHTML+=`
+            <button class="cat" onclick="openCat('${k}')">
+                ${lang=="ku"?menuData[k].ku:menuData[k].en}
+            </button>`;
+    }
+}
+
+function openCat(k){
+    let menu = document.getElementById("menu");
+
+    menu.classList.remove("fade-in");
+    menu.classList.add("fade-out");
+
+    setTimeout(() => {
+        let d = menuData[k];
+        let html = `<h2 style="color:#d4af37;text-align:center;width:100%;">${lang=="ku" ? d.ku : d.en}</h2>`;
+
+        for(let i of d.items){
+            html += `
+                <div class="card">
+                    <img src="${i.img}" alt="${lang=="ku" ? i.ku : i.en}">
+                    <h3>${lang=="ku" ? i.ku : i.en}</h3>
+                    <div class="price">${i.price} IQD</div>
+                </div>
+            `;
+        }
+
+        menu.innerHTML = html;
+
+        menu.classList.remove("fade-out");
+        menu.classList.add("fade-in");
+    }, 350);
+}
+
+</script>
+
+</body>
+</html>
